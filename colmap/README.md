@@ -39,8 +39,11 @@ Override any parameter inline or via `cluster.env`:
 BLUR_FILTER=0 CAMERA_MODEL=PINHOLE sbatch run_colmap.sbatch
 ```
 
-## Reference Run for `20261120_210759_iphone_lambda_0.002`
+## Reference Run for `20261120_210759_iphone_lambda_0.002` & `20261120_210733_iphone_vanilla`
 
 - **Slurm log (in Git):** `logs/colmap-sparse-51649767.out`
-- **Reconstruction (on OneDrive):** `run_51649767_20261116_172405_iphone` (input dataset: `11_16_dataset_iphone/images`, 822 frames)
-  - Note: after downloading from OneDrive, re-link `images/` inside `run_51649767_20261116_172405_iphone/` to your local `11_16_dataset_iphone/images` directory.
+- **Reconstruction (on OneDrive):** `run_51649767_20261116_172405_iphone` (input dataset: `11_16_dataset_iphone/images`, 822 frames; original video: `IMG_6569.mov`)
+  - Use **`sparse/0/`** (822 images, 227,223 points; `OPENCV` 3840×2160) with raw `images/`.
+  - **Ignore `undistorted/`** — it only has 4 images from before `sparse/0` and `sparse/1` were swapped (the 4-image fragment is now in `sparse/1/`).
+  - **Coordinate/scale note:** `model_aligner --alignment_type plane` only levels the ground plane in arbitrary monocular scale (not metric meters or physical racetrack alignment).
+  - After downloading from OneDrive, re-link `images/` inside `run_51649767_20261116_172405_iphone/` to your local `11_16_dataset_iphone/images` directory.

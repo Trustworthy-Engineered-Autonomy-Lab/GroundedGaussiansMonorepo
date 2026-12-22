@@ -42,9 +42,19 @@ python3 rank_sweep.py outputs/sweep_<job_id> --out-csv summary.csv
 
 `common.sh` pins `GroundedGaussians` to commit `fb4e44f` (the exact commit used for `20261120_210759_iphone_lambda_0.002`). Override with `GSPLAT_REF=<branch_or_sha>`.
 
-## Reference Run: `20261120_210759_iphone_lambda_0.002`
+## Reference Runs (Paired Baseline & Geometry-Constrained)
 
-- **Config & metrics (in Git):** `outputs/20261120_210759_iphone_lambda_0.002/{cfg.yml,stats/}`
-- **Slurm log (in Git):** `logs/gsplat-train-52151789.out`
-- **Full artifacts (on OneDrive):** `ckpts/`, `renders/`, `tb/`, `videos/` (~1.1 GB)
-- **Validation metrics at step 29999:** PSNR `35.14`, SSIM `0.9713`, LPIPS `0.1420`, Track Dice `0.8497`, Spline L2 err `0.01237` (`44.94 px`), `660,081` Gaussians
+Both runs share the exact same COLMAP input (`run_51649767_20261116_172405_iphone/sparse/0/` + raw `images/`), commit `fb4e44f`, `test_every: 8` procedural split, `normalize_world_space: true` (`Scene scale: 1.6492556387285235`), and identical `cfg.yml` except `spline_loss`:
+
+| Run | `spline_loss` | Config & metrics (in Git) | Slurm log (in Git) | Full artifacts (OneDrive) |
+|---|---|---|---|---|
+| `20261120_210733_iphone_vanilla` | `false` | `outputs/20261120_210733_iphone_vanilla/{cfg.yml,stats/}` | `logs/gsplat-train-52151763.out` | `ckpts/`, `renders/`, `tb/`, `videos/` (~1.1 GB) |
+| `20261120_210759_iphone_lambda_0.002` | `true` | `outputs/20261120_210759_iphone_lambda_0.002/{cfg.yml,stats/}` | `logs/gsplat-train-52151789.out` | `ckpts/`, `renders/`, `tb/`, `videos/` (~1.1 GB) |
+
+- **Validation metrics at step 29999:**
+  - Baseline (`vanilla`): PSNR `35.00`, SSIM `0.9711`, LPIPS `0.1426`, Track Dice `0.8500`, Spline L2 err `0.01494` (`54.96 px`), `658,046` Gaussians
+  - Best (`lambda_0.002`): PSNR `35.14`, SSIM `0.9713`, LPIPS `0.1420`, Track Dice `0.8497`, Spline L2 err `0.01237` (`44.94 px`), `660,081` Gaussians
+- **Caveats:**
+  - No `.ply` exports exist (`save_ply: false`, empty `ply/` folders); trained models are PyTorch checkpoints (`ckpts/ckpt_6999_rank0.pt`, `ckpts/ckpt_29999_rank0.pt`).
+  - Evaluation & split code live in `nonagaga/GroundedGaussians` (`fb4e44f`), not this repo.
+  - `gsplat` trained on raw distorted `OPENCV` images (`Warning: COLMAP Camera is not PINHOLE`) and applied an internal `normalize_world_space: true` similarity transform not saved to `cfg.yml`.

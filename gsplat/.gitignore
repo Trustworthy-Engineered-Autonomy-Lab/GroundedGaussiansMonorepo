@@ -17,14 +17,19 @@ results
 # Legacy output directory (historical runs excluded from Git)
 gsplat_output/
 
-# Logs: keep only the log for best run 20261120_210759_iphone_lambda_0.002
+# Logs: keep only the paired baseline & best-run logs
 logs/*
 !logs/.gitkeep
+!logs/gsplat-train-52151763.out
 !logs/gsplat-train-52151789.out
 
-# Outputs: keep only lightweight config & metrics for the best run
+# Outputs: keep only lightweight config & metrics for the paired baseline & best run
 outputs/*
 !outputs/.gitkeep
+!outputs/20261120_210733_iphone_vanilla/
+outputs/20261120_210733_iphone_vanilla/*
+!outputs/20261120_210733_iphone_vanilla/cfg.yml
+!outputs/20261120_210733_iphone_vanilla/stats/
 !outputs/20261120_210759_iphone_lambda_0.002/
 outputs/20261120_210759_iphone_lambda_0.002/*
 !outputs/20261120_210759_iphone_lambda_0.002/cfg.yml
