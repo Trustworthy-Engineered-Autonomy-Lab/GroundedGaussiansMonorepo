@@ -1,0 +1,8 @@
+Bootstrap: docker
+From: pytorch/pytorch:2.15.0-cuda13.2-cudnn9-runtime
+
+%post
+    apt-get update && apt-get install -y python3 python3-pip python3-venv
+
+    # Install pip dependencies globally inside the container image
+    pip3 install --no-cache-dir --break-system-packages pandas matplotlib

@@ -1,0 +1,38 @@
+# Local cluster overrides
+cluster.env
+*/cluster.env
+
+# Large directories & caches (host on OneDrive)
+apptainer_cache/
+datasets/
+results/
+
+# Large binaries, models, videos, and runtime artifacts
+*.sif
+*.tar
+*.tar.gz
+*.tar.xz
+*.db
+*.pt
+*.mp4
+*.mov
+core.*
+slurm-*.out
+venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Symlinks to external datasets / runs
+colmap/frames
+gsplat/data
+gsplat/results
+predictor/dataset
+
+# Predictor runtime outputs & logs (keep source scripts tracked)
+predictor/logs/
+predictor/results/
+predictor/cte_predictions.png
+
+# Note: colmap/.gitignore and gsplat/.gitignore further scope logs/ and outputs/
+# to keep only the artifacts for best run 20261120_210759_iphone_lambda_0.002.

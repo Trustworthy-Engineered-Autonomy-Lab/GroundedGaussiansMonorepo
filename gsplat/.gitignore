@@ -1,0 +1,31 @@
+# Local cluster overrides
+cluster.env
+
+# Large binaries, caches, and runtime artifacts (host on OneDrive)
+*.sif
+*.tar
+*.tar.gz
+*.tar.xz
+*.pt
+*.mp4
+__pycache__/
+
+# Local data symlink / directory
+data
+results
+
+# Legacy output directory (historical runs excluded from Git)
+gsplat_output/
+
+# Logs: keep only the log for best run 20261120_210759_iphone_lambda_0.002
+logs/*
+!logs/.gitkeep
+!logs/gsplat-train-52151789.out
+
+# Outputs: keep only lightweight config & metrics for the best run
+outputs/*
+!outputs/.gitkeep
+!outputs/20261120_210759_iphone_lambda_0.002/
+outputs/20261120_210759_iphone_lambda_0.002/*
+!outputs/20261120_210759_iphone_lambda_0.002/cfg.yml
+!outputs/20261120_210759_iphone_lambda_0.002/stats/

@@ -1,0 +1,29 @@
+# Local cluster overrides
+cluster.env
+
+# Large binaries, caches, and runtime artifacts (host on OneDrive)
+*.sif
+*.tar
+*.tar.gz
+*.tar.xz
+*.db
+core.*
+slurm-*.out
+venv/
+__pycache__/
+vocab/*.bin
+
+# Local dataset symlink
+frames
+
+# Legacy folder (all historical runs excluded from Git)
+results/
+
+# Logs: keep only the log corresponding to best run 20261120_210759_iphone_lambda_0.002
+logs/*
+!logs/.gitkeep
+!logs/colmap-sparse-51649767.out
+
+# Outputs: full COLMAP models belong on OneDrive
+outputs/*
+!outputs/.gitkeep
